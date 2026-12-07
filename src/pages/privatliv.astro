@@ -102,16 +102,21 @@ import { site } from '../data/site';
       </p>
       <p>
         <strong>Hvem modtager oplysningerne.</strong> Samtalerne behandles af ElevenLabs, som driver chatten,
-        og som er databehandler for mig. ElevenLabs bruger leverandører af sprogmodeller til at lave
-        botens svar, og de kan modtage samtalen. Samtalerne gemmes hos ElevenLabs og slettes efter 90
+        og som er databehandler for mig. For at lave botens svar sender ElevenLabs det, du skriver, til en
+        sprogmodel. Som udgangspunkt er det OpenAI. Hvis den ikke kan svare, bruger ElevenLabs
+        automatisk en reservemodel fra Google (Gemini) eller Anthropic (Claude), som ElevenLabs får
+        leveret via Google Cloud. OpenAI og Google er underleverandører hos ElevenLabs. Du kan se
+        ElevenLabs' liste over underleverandører på
+        <a href="https://compliance.elevenlabs.io/subprocessors">compliance.elevenlabs.io</a>. Samtalerne gemmes hos ElevenLabs og slettes efter 90
         dage. Jeg kan læse dem i ElevenLabs' system. Her vises de under et anonymt bruger-id og ikke
         under dit navn, men skriver du selv oplysninger, der kan genkende dig, kan de fremgå af
         samtalen.
       </p>
       <p>
-        <strong>Overførsel til USA.</strong> ElevenLabs gemmer som udgangspunkt data i USA. ElevenLabs er
+        <strong>Overførsel til USA.</strong> ElevenLabs gemmer som udgangspunkt data i USA. OpenAI og Google kan behandle samtalen i USA eller
+        EU, og Google også i Singapore. ElevenLabs er
         certificeret under EU-US Data Privacy Framework og har en databehandleraftale, som indeholder
-        EU-Kommissionens standardkontraktbestemmelser. Det er grundlaget for overførslen.
+        EU-Kommissionens standardkontraktbestemmelser. Det er grundlaget for overførslen til USA.
       </p>
       <h2>Dine rettigheder</h2>
       <p>
