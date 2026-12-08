@@ -29,7 +29,7 @@ test('homepage, course journey and accessible layout', async ({ page }) => {
   expect(await buttons.count()).toBeGreaterThan(2);
   for (const button of await buttons.all()) {
     await expect(button).toContainText('Start dit Successful Eating-forløb');
-    await expect(button).toHaveAttribute('href', 'https://dittemunchandersen.systeme.io/onlineforloeb');
+    await expect(button).toHaveAttribute('href', 'https://kurser.dittemunchandersen.dk/onlineforloeb');
   }
   await page.goto('/');
   await page.getByRole('link', { name: 'Se dine muligheder', exact: true }).click();
