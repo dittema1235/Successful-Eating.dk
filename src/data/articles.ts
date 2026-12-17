@@ -16,6 +16,7 @@ export interface Article {
   published?: string;
   updated?: string;
   related?: string[];
+  clinicLink?: { url: string; label: string };
 }
 export const articles: Article[] = [
   {
@@ -101,6 +102,10 @@ export const articles: Article[] = [
     ],
     service: '/forloebet',
     serviceLabel: 'Læs om behandling af overspisning',
+    clinicLink: {
+      url: 'https://dittemunchandersen.dk/adhd-psykolog-helsingor/',
+      label: 'ADHD-psykolog i Helsingør og online',
+    },
   },
   ...consolidated,
 ];
