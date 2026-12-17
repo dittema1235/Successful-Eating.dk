@@ -79,6 +79,11 @@ const schema = {
             eller behandling. Læs om{' '}
             <a href="/om-ditte">Ditte Munch-Andersen og den faglige tilgang</a>.
           </p>
+          {article.clinicLink && (
+            <p class="sources">
+              Læs mere hos psykologen: <a href={article.clinicLink.url}>{article.clinicLink.label}</a>.
+            </p>
+          )}
           {related.length > 0 && (
             <section>
               <h2>Læs videre</h2>
