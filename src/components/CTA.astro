@@ -18,14 +18,18 @@ const { body = false } = Astro.props;
         : 'Successful Eating er et online selvstudieforløb på 58 dage. Du arbejder selvstændigt og har livslang adgang til materialet.'}
     </p>
     <div class="actions">
-      <a
-        class="button"
-        href={body ? '/individuelt-forloeb/' : site.checkout}
-        data-event={body ? 'service_click' : 'checkout_click'}
-        data-location="closing"
-      >
-        {body ? 'Se individuelle samtaler' : site.purchaseCta} <Icon size={17} />
-      </a>
+      {!body && !site.purchaseOpen ? (
+        <span class="button" style="pointer-events:none;cursor:default">{site.purchaseSoon}</span>
+      ) : (
+        <a
+          class="button"
+          href={body ? '/individuelt-forloeb/' : site.checkout}
+          data-event={body ? 'service_click' : 'checkout_click'}
+          data-location="closing"
+        >
+          {body ? 'Se individuelle samtaler' : site.purchaseCta} <Icon size={17} />
+        </a>
+      )}
       {!body && (
         <a class="text-link" href="/forloebet/">
           Læs om onlineforløbet <Icon size={17} />
