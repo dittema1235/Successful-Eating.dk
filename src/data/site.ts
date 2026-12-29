@@ -11,6 +11,9 @@ export const site = {
   cvr: '30642155',
   guide: '/gratis-guide/',
   checkout: 'https://kurser.dittemunchandersen.dk/onlineforloeb',
+  // Køb af Successful Eating åbner i januar 2027. Sæt purchaseOpen til true for at åbne købsknapperne igen.
+  purchaseOpen: false,
+  purchaseSoon: 'Køb åbner i januar 2027',
   productPrice: 3499,
   productDays: 58,
   consultationPrice: 1295,
