@@ -7,7 +7,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const cta =
   path === '/' + bodyCourse.slug
     ? { href: bodyCourse.checkout, label: bodyCourse.purchaseCta }
-    : { href: site.checkout, label: site.purchaseCta };
+    : { href: site.checkout, label: site.purchaseCta, soon: !site.purchaseOpen };
 ---
 
 <div class="announcement">
@@ -69,14 +69,20 @@ const cta =
       <a href="/kontakt" aria-current={path === '/kontakt' ? 'page' : undefined}>
         Kontakt
       </a>
-      <a
-        href={cta.href}
-        class="button button-small"
-        data-event="checkout_click"
-        data-location="header"
-      >
-        {cta.label} <Icon size={16} />
-      </a>
+      {cta.soon ? (
+        <span class="button button-small" style="pointer-events:none;cursor:default" data-location="header">
+          {site.purchaseSoon}
+        </span>
+      ) : (
+        <a
+          href={cta.href}
+          class="button button-small"
+          data-event="checkout_click"
+          data-location="header"
+        >
+          {cta.label} <Icon size={16} />
+        </a>
+      )}
     </nav>
   </div>
 </header>
