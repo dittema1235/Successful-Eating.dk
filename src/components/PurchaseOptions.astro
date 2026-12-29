@@ -31,10 +31,16 @@ import { site, formatPrice } from '../data/site';
         Individuelle samtaler og personlig sparring er ikke inkluderet. Samtaler med Ditte kan
         købes separat.
       </p>
-      <a class="button" href={site.checkout} data-event="checkout_click" data-location="purchase_options">
-        {site.purchaseCta} <Icon name="northeast" size={17} />
-      </a>
-      <small>Du fortsætter til betaling hos systeme.io.</small>
+      {site.purchaseOpen ? (
+        <>
+          <a class="button" href={site.checkout} data-event="checkout_click" data-location="purchase_options">
+            {site.purchaseCta} <Icon name="northeast" size={17} />
+          </a>
+          <small>Du fortsætter til betaling hos systeme.io.</small>
+        </>
+      ) : (
+        <span class="button" style="pointer-events:none;cursor:default">{site.purchaseSoon}</span>
+      )}
       <a class="purchase-terms" href="/terms/">Læs handelsbetingelserne</a>
     </div>
   </div>
