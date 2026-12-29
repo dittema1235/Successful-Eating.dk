@@ -57,9 +57,13 @@ const schema = {
             I Successful Eating bruger du psykologisk viden, videoer og øvelser på egen hånd – i
             dit eget tempo.
           </p>
-          <a class="button se-purchase-link" href={site.checkout} data-event="checkout_click" data-location="sales_hero">
+          {site.purchaseOpen ? (
+<a class="button se-purchase-link" href={site.checkout} data-event="checkout_click" data-location="sales_hero">
             {site.purchaseCta} <Icon size={18} />
           </a>
+          ) : (
+            <span class="button se-purchase-link" style="pointer-events:none;cursor:default">{site.purchaseSoon}</span>
+          )}
           <p class="se-hero-note">
             {site.productDays} dage · Fundament og syv moduler · Livslang adgang ·{' '}
             {formatPrice(site.productPrice)} inkl. moms
@@ -132,9 +136,13 @@ const schema = {
             Successful Eating er bygget som et 58-dages selvstudie. Du ser undervisningen, laver
             øvelserne og afprøver det lærte mellem modulerne.
           </p>
-          <a class="button se-purchase-link" href={site.checkout} data-event="checkout_click" data-location="sales_method">
+          {site.purchaseOpen ? (
+<a class="button se-purchase-link" href={site.checkout} data-event="checkout_click" data-location="sales_method">
             {site.purchaseCta} <Icon size={18} />
           </a>
+          ) : (
+            <span class="button se-purchase-link" style="pointer-events:none;cursor:default">{site.purchaseSoon}</span>
+          )}
         </div>
         <div class="se-inclusions">
           <div>
@@ -187,9 +195,13 @@ const schema = {
         </ol>
         <div class="se-inline-action">
           <p>Du behøver ikke kunne gøre alt anderledes fra dag ét. Du skal have et sted at begynde.</p>
-          <a class="button se-purchase-link" href={site.checkout} data-event="checkout_click" data-location="sales_modules">
+          {site.purchaseOpen ? (
+<a class="button se-purchase-link" href={site.checkout} data-event="checkout_click" data-location="sales_modules">
             {site.purchaseCta} <Icon size={18} />
           </a>
+          ) : (
+            <span class="button se-purchase-link" style="pointer-events:none;cursor:default">{site.purchaseSoon}</span>
+          )}
         </div>
       </div>
     </section>
@@ -348,10 +360,14 @@ const schema = {
             <li><Icon name="check" size={18} /> Livslang adgang til onlineforløbets materiale</li>
           </ul>
           <p>Individuelle samtaler, personlig sparring og gruppeterapi er ikke inkluderet.</p>
-          <a class="button se-purchase-link" href={site.checkout} data-event="checkout_click" data-location="sales_price">
+          {site.purchaseOpen ? (
+<a class="button se-purchase-link" href={site.checkout} data-event="checkout_click" data-location="sales_price">
             {site.purchaseCta} <Icon size={18} />
           </a>
-          <small>Du fortsætter til den eksterne købsside hos systeme.io.</small>
+          ) : (
+            <span class="button se-purchase-link" style="pointer-events:none;cursor:default">{site.purchaseSoon}</span>
+          )}
+          {site.purchaseOpen && <small>Du fortsætter til den eksterne købsside hos systeme.io.</small>}
           <a href="/terms/" class="se-terms-link">Læs handelsbetingelserne</a>
         </div>
       </div>
@@ -367,9 +383,13 @@ const schema = {
           Successful Eating giver dig 58 dages struktur og materiale, du kan bruge igen senere.
           Du arbejder selvstændigt, i det tempo der passer ind i dit liv.
         </p>
-        <a class="button se-purchase-link" href={site.checkout} data-event="checkout_click" data-location="sales_final">
+        {site.purchaseOpen ? (
+<a class="button se-purchase-link" href={site.checkout} data-event="checkout_click" data-location="sales_final">
           {site.purchaseCta} <Icon size={18} />
         </a>
+          ) : (
+            <span class="button se-purchase-link" style="pointer-events:none;cursor:default">{site.purchaseSoon}</span>
+          )}
         <p class="se-final-note">{formatPrice(site.productPrice)} inkl. moms · Livslang adgang · Samtaler kan tilkøbes separat</p>
       </div>
     </section>
