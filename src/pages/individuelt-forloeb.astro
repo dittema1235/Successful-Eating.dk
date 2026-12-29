@@ -81,6 +81,14 @@ const schema = {
             Separat fra onlineforløbet · {site.consultationMinutes} minutter · {price}
           </p>
         </div>
+        <div class="hero-visual">
+          <img
+            src="/images/ditte-kontor-1-7x6.webp"
+            width="685"
+            height="586"
+            alt="Ditte Munch-Andersen, autoriseret psykolog"
+            fetchpriority="high"
+          />
         <div class="where-card">
           <ul>
             <li>
@@ -101,6 +109,7 @@ const schema = {
           <p class="where-price">
             Samme pris begge steder: <strong>{price}</strong> · {site.consultationMinutes} minutter
           </p>
+        </div>
         </div>
       </div>
     </div>
@@ -347,6 +356,17 @@ const schema = {
     gap: clamp(30px, 5vw, 70px);
     align-items: center;
   }
+  .hero-visual { display: grid; }
+  .hero-visual img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 7 / 6;
+    object-fit: cover;
+    border-radius: 8px 40px 8px 8px;
+    display: block;
+  }
+  .hero-visual .where-card { position: relative; margin: -56px 18px 0; }
+
   .individual-hero h1 {
     font-size: clamp(2.5rem, 4.1vw, 3.75rem);
     hyphens: manual;
